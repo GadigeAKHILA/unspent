@@ -14,6 +14,8 @@ class ImportRequest(BaseModel):
 
 def create_app(research=None):
     app=FastAPI(title='Unspent')
+    from preview_guard import PreviewGuard
+    app.add_middleware(PreviewGuard)
     @app.get('/')
     def index():
         return FileResponse(Path(__file__).with_name('index.html'))
